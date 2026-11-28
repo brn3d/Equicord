@@ -93,8 +93,7 @@ export const CspPolicies: PolicyMap = {
     "audio-ssl.itunes.apple.com": ImageAndMediaSrc,
     "*.tidal.com": ImageAndMediaSrc,
     "embed.tidal.com": ["frame-src"],
-    "lrclib.net": ConnectSrc,
-    "spotify-lyrics-api-pi.vercel.app": ConnectSrc,
+    "lyrica.thororen.com": ConnectSrc,
     "translate.googleapis.com": ConnectSrc,
     "dc.songspotlight.nexpid.xyz": ConnectSrc,
     "api.stats.fm": ConnectSrc,
@@ -210,8 +209,12 @@ function migrateThemeLinks() {
 export function initCsp() {
     migrateThemeLinks();
 
-    session.defaultSession.webRequest.onHeadersReceived(({ responseHeaders, resourceType }, cb) => {
+    session.defaultSession.webRequest.onHeadersReceived(({ responseHeaders, resourceType, url }, cb) => {
         if (responseHeaders) {
+            if (url === DESKTOP_MONACO_EDITOR_URL) {
+                const header = findHeader(responseHeaders, "content-type") ?? "content-type";
+                responseHeaders[header] = ["text/html"];
+            }
             if (resourceType === "mainFrame")
                 patchCsp(responseHeaders);
 

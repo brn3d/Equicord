@@ -4,11 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { BaseText } from "@components/BaseText";
 import { CodeBlock } from "@components/CodeBlock";
 import { Flex } from "@components/Flex";
-import { HeadingSecondary } from "@components/Heading";
+import { Heading } from "@components/Heading";
+import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
+import { Text } from "@components/Text";
 import { TooltipContainer } from "@components/TooltipContainer";
 import { copyWithToast, getIntlMessage } from "@utils/discord";
 import { Logger } from "@utils/Logger";
@@ -262,15 +263,15 @@ function IconModal({ iconName, Icon, onClose, transitionState }: { iconName: str
                         ))}
                     </Flex>
                     <TooltipContainer text="Right-click icon to change">
-                        <BaseText size="sm" color="text-muted" className="vc-ic-color-label">
+                        <Text size="sm" color="text-muted" className="vc-ic-color-label">
                             {colorData?.name}
-                        </BaseText>
+                        </Text>
                     </TooltipContainer>
                 </Flex>
             </Flex>
             <div className="vc-ic-use-as">
-                <BaseText size="md" weight="semibold">Usage</BaseText>
-                <BaseText size="sm" color="text-muted">Click to copy</BaseText>
+                <Text size="md" weight="semibold">Usage</Text>
+                <Text size="sm" color="text-muted">Click to copy</Text>
             </div>
             {/* for some reason i cant make this shit codeblock full width, FF 15 */}
             <Clickable className="vc-ic-codeblock-wrapper" onClick={() => copyWithToast(findCode, "Copied!")}>
@@ -287,7 +288,7 @@ export function openIconModal(iconName: string, Icon: Icon) {
 export function SettingsAbout() {
     return (
         <>
-            <HeadingSecondary>Features</HeadingSecondary>
+            <Heading tag="h3" className={Margins.bottom8}>Features</Heading>
             <Paragraph>
                 <ul className="vc-ic-unordered-list">
                     <li>Preview icons</li>
@@ -298,7 +299,7 @@ export function SettingsAbout() {
                     <li>Search for colors by right-clicking the color name</li>
                 </ul>
             </Paragraph>
-            <HeadingSecondary>Special thanks</HeadingSecondary>
+            <Heading tag="h3" className={Margins.bottom8}>Special thanks</Heading>
             <Paragraph>
                 <ul className="vc-ic-unordered-list">
                     <li>krystalskullofficial._.</li>
